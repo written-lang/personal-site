@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Profile {
+  id                String   @id @default("singleton")
+  eyebrow           String
+  title             String
+  lede              String
+  ctaPrimaryLabel   String
+  ctaPrimaryHref    String
+  ctaSecondaryLabel String
+  ctaSecondaryHref  String
+  email             String
+  github            String
+  githubHandle      String   @default("")
+  linkedin          String
+  resumeUrl         String   @default("")
+  ogImageUrl        String   @default("")
+  updatedAt         DateTime @updatedAt
+}
+
+model Project {
+  id            String   @id @default(cuid())
+  title         String
+  slug          String   @unique
+  status        String
+  statusLabel   String
+  description   String
+  caseStudy     String   @default("")
+  screenshotUrl String   @default("")
+  imageUrl      String   @default("")
+  imageUrls     String[] @default([])
+  imageAlt      String   @default("")
+  videoUrl      String   @default("")
+  stack         String[]
+  tags          String[] @default([])
+  featured      Boolean  @default(false)
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model RoadmapMeta {
+  id              String    @id @default("singleton")
+  statusText      String
+  startDate       DateTime?
+  progressPercent Int       @default(0)
+}
+
+model RoadmapPhase {
+  id         String  @id @default(cuid())
+  name       String
+  weeksLabel String
+  order      Int     @default(0)
+  active     Boolean @default(false)
+}
+
+model Post {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  dateLabel  String
+  excerpt    String
+  body       String
+  tags       String[] @default([])
+  viewCount  Int      @default(0)
+  published  Boolean  @default(true)
+  order      Int      @default(0)
+  imageUrl   String   @default("")
+  imageUrls  String[] @default([])
+  imageAlt   String   @default("")
+  videoUrl   String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model StoryMeta {
+  id      String @id @default("singleton")
+  eyebrow String
+  title   String
+  lede    String
+}
+
+model StoryChapter {
+  id    String @id @default(cuid())
+  label String
+  title String
+  body  String
+  order Int    @default(0)
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+}
+
+model Skill {
+  id          String @id @default(cuid())
+  name        String
+  category    String
+  proficiency Int
+  order       Int    @default(0)
+}
+
+model ContactAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+}
+
+model Interest {
+  id    String @id @default(cuid())
+  label String
+  order Int    @default(0)
+}
