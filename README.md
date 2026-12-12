@@ -110,16 +110,23 @@ both free — copy their connection string in as `DATABASE_URL` for the
 *production* environment variable in step 3 below (your local `.env` can
 keep pointing at `localhost` for development). Your local Postgres and the
 production one are separate databases, so you'll run migrate + seed against
-each independently.
+each independently. Use the pooled connection string for `DATABASE_URL` and
+the direct (non-pooled) connection string for `DIRECT_URL`.
 
 1. Push this folder to a GitHub repo.
 2. Import the repo in Vercel.
 3. In Vercel's project settings → Environment Variables, add:
    - `DATABASE_URL`
+   - `DIRECT_URL`
    - `NEXTAUTH_SECRET`
    - `NEXTAUTH_URL` → your production URL, e.g. `https://yourname.vercel.app`
-4. Deploy. Vercel runs `prisma migrate deploy` against the production
-   `DATABASE_URL` before building the site. Preview deployments skip migrations.
+4. Before your first deploy, run migrations against the production database
+   using its direct connection string:
+   ```bash
+   DATABASE_URL="<production pooled URL>" DIRECT_URL="<production direct URL>" npx prisma migrate deploy
+   ```
+   Vercel builds do not run migrations; apply new migrations before deploying
+   schema changes.
 5. Seed the production database once, from your machine:
    ```bash
    DATABASE_URL="<your production DATABASE_URL>" ADMIN_EMAIL="you@example.com" ADMIN_PASSWORD="..." npm run seed
