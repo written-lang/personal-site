@@ -10,7 +10,7 @@ export async function GET() {
     return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
   }
 
-  const [profile, projects, roadmapMeta, phases, posts, storyMeta, chapters, interests] =
+  const [profile, projects, roadmapMeta, phases, posts, storyMeta, chapters, interests, personalItems] =
     await Promise.all([
       prisma.profile.findUnique({ where: { id: "singleton" } }),
       prisma.project.findMany({ orderBy: { order: "asc" } }),
@@ -20,6 +20,7 @@ export async function GET() {
       prisma.storyMeta.findUnique({ where: { id: "singleton" } }),
       prisma.storyChapter.findMany({ orderBy: { order: "asc" } }),
       prisma.interest.findMany({ orderBy: { order: "asc" } }),
+      prisma.personalItem.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
     ]);
 
   const dump = {
@@ -32,6 +33,7 @@ export async function GET() {
     storyMeta,
     chapters,
     interests,
+    personalItems,
   };
 
   return new Response(JSON.stringify(dump, null, 2), {

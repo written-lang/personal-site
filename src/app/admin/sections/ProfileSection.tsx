@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { trpc } from "@/trpc/client";
+import { isConfiguredProfileValue } from "@/lib/isConfiguredProfileValue";
 
 export function ProfileSection() {
   const utils = trpc.useUtils();
@@ -13,7 +14,19 @@ export function ProfileSection() {
   const [form, setForm] = useState<any>(null);
 
   useEffect(() => {
-    if (data) setForm(data);
+    if (data) {
+      setForm({
+        ...data,
+        email: isConfiguredProfileValue(data.email) ? data.email : "",
+        phone: data.phone || "",
+        whatsapp: data.whatsapp || "",
+        github: isConfiguredProfileValue(data.github) ? data.github : "",
+        githubHandle: isConfiguredProfileValue(data.githubHandle) ? data.githubHandle : "",
+        linkedin: isConfiguredProfileValue(data.linkedin) ? data.linkedin : "",
+        xUrl: isConfiguredProfileValue(data.xUrl) ? data.xUrl : "",
+        instagramUrl: isConfiguredProfileValue(data.instagramUrl) ? data.instagramUrl : "",
+      });
+    }
   }, [data]);
 
   if (isLoading || !form) return <p className="mono">Loading…</p>;
@@ -54,11 +67,19 @@ export function ProfileSection() {
         <input value={form.ctaSecondaryHref} onChange={(e) => set("ctaSecondaryHref", e.target.value)} />
       </div>
       <div className="field">
-        <label>Email</label>
+        <label>Email (optional)</label>
         <input value={form.email} onChange={(e) => set("email", e.target.value)} />
       </div>
       <div className="field">
-        <label>GitHub URL</label>
+        <label>Phone (optional)</label>
+        <input type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} />
+      </div>
+      <div className="field">
+        <label>WhatsApp number (optional; include country code)</label>
+        <input type="tel" value={form.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} />
+      </div>
+      <div className="field">
+        <label>GitHub URL (optional)</label>
         <input value={form.github} onChange={(e) => set("github", e.target.value)} />
       </div>
       <div className="field">
@@ -66,8 +87,16 @@ export function ProfileSection() {
         <input value={form.githubHandle} onChange={(e) => set("githubHandle", e.target.value)} />
       </div>
       <div className="field">
-        <label>LinkedIn URL</label>
+        <label>LinkedIn URL (optional)</label>
         <input value={form.linkedin} onChange={(e) => set("linkedin", e.target.value)} />
+      </div>
+      <div className="field">
+        <label>X profile URL (optional)</label>
+        <input type="url" value={form.xUrl} onChange={(e) => set("xUrl", e.target.value)} />
+      </div>
+      <div className="field">
+        <label>Instagram profile URL (optional)</label>
+        <input type="url" value={form.instagramUrl} onChange={(e) => set("instagramUrl", e.target.value)} />
       </div>
       <div className="field">
         <label>Résumé URL (e.g. /resume.pdf, or a link to a hosted PDF)</label>
@@ -91,9 +120,13 @@ export function ProfileSection() {
               ctaSecondaryLabel: form.ctaSecondaryLabel,
               ctaSecondaryHref: form.ctaSecondaryHref,
               email: form.email,
+              phone: form.phone,
+              whatsapp: form.whatsapp,
               github: form.github,
               githubHandle: form.githubHandle,
               linkedin: form.linkedin,
+              xUrl: form.xUrl,
+              instagramUrl: form.instagramUrl,
               resumeUrl: form.resumeUrl,
               ogImageUrl: form.ogImageUrl,
             })
@@ -102,6 +135,11 @@ export function ProfileSection() {
           {update.isLoading ? "Saving…" : "Save changes"}
         </button>
       </div>
+      {update.error && (
+        <p className="mono" role="alert" style={{ color: "var(--error, #b42318)", marginTop: 8 }}>
+          {update.error.message}
+        </p>
+      )}
       {update.isSuccess && <p className="mono" style={{ color: "var(--teal)", marginTop: 8 }}>Saved.</p>}
     </div>
   );

@@ -11,7 +11,7 @@ const empty = {
   excerpt: "",
   body: "",
   tags: "",
-  published: true,
+  published: false,
   order: 0,
   imageUrl: "",
   imageUrls: [] as string[],

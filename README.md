@@ -1,7 +1,7 @@
 # Personal site — dynamic, DB-backed
 
 Next.js (App Router) + tRPC + Prisma + PostgreSQL + NextAuth. Every section
-of the site (hero text, projects, roadmap, blog posts, the story page) lives
+of the site (hero text, projects, roadmap, blog posts, the story page, personal picks) lives
 in the database and is editable from `/admin`, with no redeploy needed.
 
 ## Stack
@@ -18,7 +18,9 @@ Beyond the editable content covered above:
 **Content & discovery**
 - **Tags on projects and posts**, with a client-side tag-filter pill row
 - **Featured projects** float to the top, marked with a star
+- **Project artwork** uses original local illustrations until you add real screenshots in the project editor
 - **Tech radar** — a skills section grouped by category with proficiency bars, editable from its own admin tab
+- **Books, films, music, places, and memories** — optional curated cards, editable from the Books, media & memories tab; empty categories stay off the public site
 - **Post view counts**, incremented when a post is expanded
 - **Command palette (⌘K / Ctrl+K)** — jump to any section, project, or post from anywhere on the page
 
@@ -90,7 +92,13 @@ npm run dev                          # http://localhost:3000
 
 Visit `/admin/login` and sign in with the `ADMIN_EMAIL` / `ADMIN_PASSWORD`
 you set. From there every tab (Hero & contact, Projects, Roadmap, Blog
-posts, Story page) edits the live database directly.
+posts, Story page, Books, media & memories) edits the live database directly.
+
+Contact and social details are optional; leave them blank until you have
+real links to share. Project cards use original illustrative
+artwork by default, and uploaded project images take precedence.
+The profile editor also supports a phone number, WhatsApp, X, and Instagram;
+only configured contact and social links appear in the site footer.
 
 ## 3. Deploy to Vercel
 

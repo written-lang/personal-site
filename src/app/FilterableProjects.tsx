@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ProjectCover } from "@/components/ProjectCover";
 import { filterAndSortProjects } from "@/lib/filterAndSortProjects";
 
 type Project = {
@@ -11,6 +12,9 @@ type Project = {
   statusLabel: string;
   description: string;
   caseStudy: string;
+  screenshotUrl: string;
+  imageUrl: string;
+  imageAlt: string;
   stack: string[];
   tags: string[];
   featured: boolean;
@@ -30,10 +34,11 @@ export function FilterableProjects({ projects }: { projects: Project[] }) {
   return (
     <div>
       {allTags.length > 0 && (
-        <div className="tag-filter">
+        <div className="tag-filter" role="group" aria-label="Filter projects by topic">
           <button
             className={`tag-pill${activeTag === null ? " active" : ""}`}
             onClick={() => setActiveTag(null)}
+            aria-pressed={activeTag === null}
           >
             All
           </button>
@@ -42,35 +47,46 @@ export function FilterableProjects({ projects }: { projects: Project[] }) {
               key={tag}
               className={`tag-pill${activeTag === tag ? " active" : ""}`}
               onClick={() => setActiveTag(tag)}
+              aria-pressed={activeTag === tag}
             >
               {tag}
             </button>
           ))}
         </div>
       )}
-      <div className="projects">
-        {filtered.map((p) => (
-          <div className="project" key={p.id}>
-            <div className="project-top">
-              <h3>
-                {p.title} {p.featured && <span title="Featured">★</span>}
-              </h3>
-              <span className={`status-tag ${p.status}`}>{p.statusLabel}</span>
-            </div>
-            <p>{p.description}</p>
-            <div className="stack">
-              {p.stack.map((s) => (
-                <span key={s}>{s}</span>
-              ))}
-            </div>
-            {p.caseStudy && (
-              <a href={`/projects/${p.slug}`} className="read-toggle" style={{ marginTop: 6 }}>
-                Read case study →
-              </a>
-            )}
-          </div>
-        ))}
-      </div>
+      {filtered.length > 0 ? (
+        <div className="projects">
+          {filtered.map((p) => (
+            <article className={`project${p.featured ? " featured" : ""}`} key={p.id}>
+              <div className="project-cover-link">
+                <ProjectCover project={p} />
+              </div>
+              <div className="project-content">
+                <div className="project-top">
+                  <h3>
+                    <a href={`/projects/${p.slug}`}>{p.title}</a>{" "}
+                    {p.featured && <span className="featured-mark" aria-label="Featured project">✳</span>}
+                  </h3>
+                  <span className={`status-tag ${p.status}`}>{p.statusLabel}</span>
+                </div>
+                <p>{p.description}</p>
+                <div className="stack">
+                  {p.stack.map((s) => (
+                    <span key={s}>{s}</span>
+                  ))}
+                </div>
+                {p.caseStudy && (
+                  <a href={`/projects/${p.slug}`} className="read-toggle">
+                    Explore the project <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="empty-state">No projects in this category yet. Try another filter.</p>
+      )}
     </div>
   );
 }

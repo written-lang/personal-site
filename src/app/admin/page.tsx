@@ -9,6 +9,7 @@ import { PostsSection } from "./sections/PostsSection";
 import { StorySection } from "./sections/StorySection";
 import { SkillsSection } from "./sections/SkillsSection";
 import { FileManagerSection } from "./sections/FileManagerSection";
+import { PersonalItemsSection } from "./sections/PersonalItemsSection";
 
 const TABS = [
   { id: "profile", label: "Hero & contact" },
@@ -16,6 +17,7 @@ const TABS = [
   { id: "roadmap", label: "Roadmap" },
   { id: "posts", label: "Blog posts" },
   { id: "story", label: "Story page" },
+  { id: "personal", label: "Books, media & memories" },
   { id: "skills", label: "Tech radar" },
   { id: "files", label: "File manager" },
 ] as const;
@@ -64,6 +66,7 @@ export default function AdminPage() {
       {tab === "roadmap" && <RoadmapSection />}
       {tab === "posts" && <PostsSection />}
       {tab === "story" && <StorySection />}
+      {tab === "personal" && <PersonalItemsSection />}
       {tab === "skills" && <SkillsSection />}
       {tab === "files" && <FileManagerSection />}
     </div>

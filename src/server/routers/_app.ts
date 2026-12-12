@@ -6,6 +6,7 @@ import { postsRouter } from "./posts";
 import { storyRouter } from "./story";
 import { contactRouter } from "./contact";
 import { skillsRouter } from "./skills";
+import { personalItemsRouter } from "./personalItems";
 
 export const appRouter = router({
   profile: profileRouter,
@@ -15,6 +16,7 @@ export const appRouter = router({
   story: storyRouter,
   contact: contactRouter,
   skills: skillsRouter,
+  personalItems: personalItemsRouter,
 });
 
 export type AppRouter = typeof appRouter;

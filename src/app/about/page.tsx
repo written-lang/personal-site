@@ -1,14 +1,16 @@
 import { serverTrpc } from "@/trpc/server";
+import { ContactLinks } from "@/components/ContactLinks";
 
 export const dynamic = "force-dynamic";
 
 export default async function AboutPage() {
   const trpc = await serverTrpc();
-  const [meta, chapters, interests, profile] = await Promise.all([
+  const [meta, chapters, interests, profile, personalItems] = await Promise.all([
     trpc.story.getMeta(),
     trpc.story.listChapters(),
     trpc.story.listInterests(),
     trpc.profile.get(),
+    trpc.personalItems.listPublished(),
   ]);
 
   return (
@@ -16,12 +18,13 @@ export default async function AboutPage() {
       <nav>
         <div className="navwrap">
           <a href="/" className="brand">
-            Noble<span className="mono" style={{ color: "var(--teal)" }}>.</span>
+            Noble<span className="brand-mark">.</span>
           </a>
           <div className="navlinks">
             <a href="/#work">Work</a>
             <a href="/#roadmap">Roadmap</a>
             <a href="/#writing">Writing</a>
+            {personalItems.length > 0 && <a href="/#life">Life</a>}
             <a href="/about" className="current">
               Story
             </a>
@@ -60,10 +63,10 @@ export default async function AboutPage() {
             <h2>The projects and the roadmap live on the work page.</h2>
             <div className="contact-links">
               <a href="/#work">Back to work</a>
-              <a href={`mailto:${profile.email}`}>Email</a>
             </div>
           </div>
-          <div className="copyright">© 2026 Noble.</div>
+          <ContactLinks profile={profile} />
+          <div className="copyright">© {new Date().getFullYear()} Noble · Nairobi, Kenya</div>
         </div>
       </footer>
     </>

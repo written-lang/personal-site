@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Profile" ADD COLUMN     "instagramUrl" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "phone" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "whatsapp" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "xUrl" TEXT NOT NULL DEFAULT '';

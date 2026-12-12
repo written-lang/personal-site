@@ -24,9 +24,13 @@ model Profile {
   ctaSecondaryLabel String
   ctaSecondaryHref  String
   email             String
+  phone             String   @default("")
+  whatsapp          String   @default("")
   github            String
   githubHandle      String   @default("")
   linkedin          String
+  xUrl              String   @default("")
+  instagramUrl      String   @default("")
   resumeUrl         String   @default("")
   ogImageUrl        String   @default("")
   updatedAt         DateTime @updatedAt
@@ -131,4 +135,18 @@ model Interest {
   id    String @id @default(cuid())
   label String
   order Int    @default(0)
+}
+
+model PersonalItem {
+  id          String   @id @default(cuid())
+  category    String
+  title       String
+  detail      String   @default("")
+  description String   @default("")
+  imageUrl    String   @default("")
+  href        String   @default("")
+  published   Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

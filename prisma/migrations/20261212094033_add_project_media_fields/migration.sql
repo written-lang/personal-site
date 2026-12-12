@@ -1,0 +1,11 @@
+-- AlterTable
+ALTER TABLE "Post" ADD COLUMN     "imageAlt" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "imageUrl" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "imageUrls" TEXT[] DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN     "videoUrl" TEXT NOT NULL DEFAULT '';
+
+-- AlterTable
+ALTER TABLE "Project" ADD COLUMN     "imageAlt" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "imageUrl" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "imageUrls" TEXT[] DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN     "videoUrl" TEXT NOT NULL DEFAULT '';

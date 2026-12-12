@@ -24,17 +24,17 @@ async function main() {
     update: {},
     create: {
       id: "singleton",
-      eyebrow: "Nairobi, Kenya — building toward ML engineering",
-      title: "Full-stack engineer, retraining deliberately for AI/ML.",
-      lede: "I'm Noble. I build software, then take it apart to understand it better. Currently running a self-directed 48-week roadmap into ML engineering and MLOps — aiming for remote work now, and research programs like AMMI next.",
-      ctaPrimaryLabel: "See the work",
+      eyebrow: "Nairobi, Kenya · Full-stack engineering + machine learning",
+      title: "Full-stack engineer, growing into ML.",
+      lede: "I’m Noble, a software engineer in Nairobi. I build full-stack products and am developing a deeper practice in ML systems, with a particular interest in language technology for African languages.",
+      ctaPrimaryLabel: "Explore my work",
       ctaPrimaryHref: "#work",
-      ctaSecondaryLabel: "Get in touch",
-      ctaSecondaryHref: "#contact",
-      email: "your.email@example.com",
-      github: "https://github.com/yourhandle",
-      githubHandle: "yourhandle",
-      linkedin: "https://linkedin.com/in/yourhandle",
+      ctaSecondaryLabel: "A little about me",
+      ctaSecondaryHref: "/about",
+      email: "",
+      github: "",
+      githubHandle: "",
+      linkedin: "",
       resumeUrl: "",
       ogImageUrl: "",
     },
@@ -44,12 +44,12 @@ async function main() {
   await prisma.project.createMany({
     data: [
       {
-        title: "Ecommerce marketplace",
+        title: "Marketplace platform",
         slug: "ecommerce-marketplace",
         status: "live",
         statusLabel: "Shipped",
         description:
-          "A full-stack marketplace app built and debugged end-to-end locally — from schema migrations to production error tracking.",
+          "An end-to-end marketplace built around a real product flow—from data modeling and authentication to checkout and error monitoring.",
         caseStudy:
           "The goal was a working full-stack marketplace, not a tutorial clone — real auth, real checkout flow, real error tracking.\n\nThe hardest part wasn't the framework, it was the environment: getting Prisma migrations, a local PostgreSQL role, and Sentry integration all talking to each other correctly in WSL2. Most of the actual engineering time went into that plumbing, which doesn't show up in a features list but is exactly the kind of debugging a production app actually requires.\n\nThis is also the app the RAG chatbot project below is built on top of — same Postgres database, extended with pgvector.",
         screenshotUrl: "",
@@ -59,12 +59,12 @@ async function main() {
         order: 0,
       },
       {
-        title: "Job scraper",
+        title: "Remote job discovery",
         slug: "job-scraper",
         status: "live",
         statusLabel: "Shipped",
         description:
-          "A tool for automating the search across remote engineering job boards, built while researching which platforms and listings are actually worth a freelancer's time.",
+          "A Python tool for collecting and filtering remote engineering listings, so less time goes into repetitive searching and more into evaluating good opportunities.",
         caseStudy:
           "Before writing this, I spent real time researching which remote job platforms had legitimate success rates versus which ones were mostly noise or a scam risk for freelancers outside the US. That research shaped what the scraper actually filters for.\n\nIt automates the repetitive part — checking multiple boards, filtering by relevance — so the human judgment part (actually evaluating a listing) gets more attention instead of less.",
         screenshotUrl: "",
@@ -74,12 +74,12 @@ async function main() {
         order: 1,
       },
       {
-        title: "RAG chatbot — Swahili NLP focus",
+        title: "Swahili language search",
         slug: "rag-chatbot-swahili",
         status: "planned",
         statusLabel: "In progress",
         description:
-          "Retrieval-augmented generation over pgvector and LangChain, extending the existing marketplace's Postgres backbone. The architecture was one I sketched out years ago in a final-year project, before I had the tools to build it — this is that idea, revisited with Masakhane's Swahili NLP work as the research angle.",
+          "A research-in-progress exploring retrieval-augmented generation for Swahili. It extends a PostgreSQL and pgvector stack, with Masakhane datasets as a way to study where English-first NLP assumptions fall short.",
         caseStudy:
           "I sketched this architecture during my final year of university, before I had the vocabulary or tooling to actually build it. Retrieve relevant context, then generate a grounded answer — the idea existed before the term \"RAG\" was something I'd encountered.\n\nBuilding it now, for real, on pgvector and LangChain, extending the same Postgres database from the ecommerce project. The differentiator is the corpus: instead of English demo data, I'm working with Masakhane's MasakhaNER and MasakhaNEWS datasets, which exposes retrieval failure modes that English-first tooling usually hides.",
         screenshotUrl: "",
@@ -97,9 +97,9 @@ async function main() {
     create: {
       id: "singleton",
       statusText:
-        "48 weeks, six phases, starting August 4, 2026. Currently in prep — hardening the dev environment and locking the plan before week one.",
-      startDate: new Date("2026-08-04"),
-      progressPercent: 2,
+        "A self-directed 48-week path through machine-learning foundations, applied deep learning, and production ML systems.",
+      startDate: null,
+      progressPercent: 0,
     },
   });
 
@@ -121,7 +121,7 @@ async function main() {
       {
         title: "Why I'm building a RAG chatbot for Swahili, not English",
         slug: "rag-for-swahili",
-        dateLabel: "Draft",
+        dateLabel: "Research notes",
         excerpt:
           "Most RAG tutorials assume English embeddings and English data. Here's why building for Swahili first — with Masakhane's datasets — is both harder and more useful for me.",
         body: "Most RAG tutorials assume English embeddings and English data. Here's why building for Swahili first — with Masakhane's datasets — is both harder and more useful for me. Low-resource language NLP exposes exactly the failure modes that polished English-first tooling hides: tokenizer bias, thin embedding coverage, and retrieval that quietly degrades without any obvious error. Working through those problems with MasakhaNER and MasakhaNEWS as reference corpora is slower going, but it's the kind of differentiator that a research program like AMMI is actually built to recognize.",
@@ -131,7 +131,7 @@ async function main() {
       {
         title: "Notes from building an ML dev environment in WSL2",
         slug: "wsl2-ml-dev-environment",
-        dateLabel: "Draft",
+        dateLabel: "Developer tooling",
         excerpt:
           "Zsh, lazygit, fzf, ripgrep, Podman, a dedicated ml_env — and the disconnection bugs that came with all of it.",
         body: "Zsh, lazygit, fzf, ripgrep, Podman, a dedicated ml_env — and the disconnection bugs that came with all of it. Getting a WSL2 environment to a state where it disappears into the background took longer than I expected, mostly because the failures were intermittent.",
@@ -141,7 +141,7 @@ async function main() {
       {
         title: "AMMI vs. Georgia Tech OMSCS: how I'm actually deciding",
         slug: "ammi-vs-omscs",
-        dateLabel: "Draft",
+        dateLabel: "Career notes",
         excerpt:
           "One is a near-term stretch application with a real network. The other is a reliable, well-trodden fallback. Here's the honest comparison.",
         body: "One is a near-term stretch application with a real network. The other is a reliable, well-trodden fallback. AMMI offers proximity to a research network. OMSCS is the calmer bet: a known curriculum and a credential that reads well anywhere. My plan is to apply to AMMI now, while treating OMSCS as the fallback I'd genuinely be glad to have.",
