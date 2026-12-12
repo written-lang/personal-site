@@ -118,10 +118,10 @@ each independently.
    - `DATABASE_URL`
    - `NEXTAUTH_SECRET`
    - `NEXTAUTH_URL` → your production URL, e.g. `https://yourname.vercel.app`
-4. Deploy. Vercel runs `npm run build`, which runs `prisma generate` first.
-5. **Run migrations against production once**, from your machine:
+4. Deploy. Vercel runs `prisma migrate deploy` against the production
+   `DATABASE_URL` before building the site. Preview deployments skip migrations.
+5. Seed the production database once, from your machine:
    ```bash
-   DATABASE_URL="<your production DATABASE_URL>" npx prisma migrate deploy
    DATABASE_URL="<your production DATABASE_URL>" ADMIN_EMAIL="you@example.com" ADMIN_PASSWORD="..." npm run seed
    ```
 6. Visit `https://yourname.vercel.app/admin/login`.
