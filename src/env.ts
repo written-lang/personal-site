@@ -10,7 +10,18 @@ const envSchema = z.object({
 
 // Fails loudly at startup with a clear message instead of a confusing
 // downstream error the first time something touches a missing var.
-const parsed = envSchema.safeParse(process.env);
+if (process.env.NODE_ENV === "development") {
+  process.env.DATABASE_URL =
+    process.env.DATABASE_URL || "postgresql://postgres:postgres@localhost:5432/personal_site";
+  process.env.NEXTAUTH_SECRET =
+    process.env.NEXTAUTH_SECRET || "development-only-secret-change-before-production";
+  process.env.NEXTAUTH_URL =
+    process.env.NEXTAUTH_URL || "http://localhost:3001";
+}
+
+const developmentEnv = process.env;
+
+const parsed = envSchema.safeParse(developmentEnv);
 
 if (!parsed.success) {
   console.error(

@@ -17,14 +17,92 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const trpc = await serverTrpc();
+  const fallbackProfile = {
+    id: "singleton",
+    eyebrow: "Nairobi, Kenya · Full-stack engineering + machine learning",
+    title: "Full-stack engineer, growing into ML.",
+    lede:
+      "I’m Noble, a software engineer in Nairobi. I build full-stack products and am developing a deeper practice in ML systems, with a particular interest in language technology for African languages.",
+    ctaPrimaryLabel: "Explore my work",
+    ctaPrimaryHref: "#work",
+    ctaSecondaryLabel: "A little about me",
+    ctaSecondaryHref: "/about",
+    email: "",
+    phone: "",
+    whatsapp: "",
+    github: "",
+    githubHandle: "",
+    linkedin: "",
+    xUrl: "",
+    instagramUrl: "",
+    resumeUrl: "",
+    ogImageUrl: "",
+    updatedAt: new Date(0),
+  };
+  const fallbackRoadmapMeta = {
+    id: "singleton",
+    statusText:
+      "A self-directed 48-week path through machine-learning foundations, applied deep learning, and production ML systems.",
+    startDate: null,
+    progressPercent: 0,
+  };
+  const fallbackPhases = [
+    { id: "foundations", name: "Foundations", weeksLabel: "Wks 1–4", order: 0, active: true },
+    { id: "core-ml", name: "Core ML & DL", weeksLabel: "Wks 5–12", order: 1, active: false },
+    { id: "mlops", name: "MLOps Core", weeksLabel: "Wks 13–20", order: 2, active: false },
+    { id: "devops", name: "DevOps & Cloud", weeksLabel: "Wks 21–28", order: 3, active: false },
+    { id: "advanced", name: "Advanced Systems", weeksLabel: "Wks 29–36", order: 4, active: false },
+    { id: "portfolio", name: "Portfolio & Career", weeksLabel: "Wks 37–48", order: 5, active: false },
+  ];
+  const fallbackProjects = [
+    {
+      id: "marketplace",
+      title: "Marketplace platform",
+      slug: "ecommerce-marketplace",
+      status: "live",
+      statusLabel: "Shipped",
+      description:
+        "An end-to-end marketplace built around a real product flow—from data modeling and authentication to checkout and error monitoring.",
+      caseStudy: "",
+      screenshotUrl: "",
+      imageUrl: "",
+      imageUrls: [],
+      imageAlt: "",
+      videoUrl: "",
+      stack: ["Next.js", "tRPC", "PostgreSQL", "Prisma", "Sentry"],
+      tags: ["full-stack", "web"],
+      featured: true,
+      order: 0,
+    },
+  ];
+  const fallbackPosts = [
+    {
+      id: "rag-for-swahili",
+      title: "Why I'm building a RAG chatbot for Swahili, not English",
+      slug: "rag-for-swahili",
+      dateLabel: "Research notes",
+      excerpt:
+        "Most RAG tutorials assume English embeddings and English data. Here's why building for Swahili first — with Masakhane's datasets — is both harder and more useful for me.",
+      body:
+        "Most RAG tutorials assume English embeddings and English data. Working with Masakhane datasets exposes retrieval failure modes that English-first tooling often hides.",
+      tags: ["ml", "nlp", "rag"],
+      viewCount: 0,
+    },
+  ];
+  const fallbackSkills = [
+    { id: "nextjs", name: "Next.js", category: "Frameworks", proficiency: 75 },
+    { id: "python", name: "Python", category: "Languages", proficiency: 70 },
+    { id: "pytorch", name: "PyTorch", category: "ML", proficiency: 55 },
+  ];
+
   const [profile, projects, roadmapMeta, phases, posts, skills, personalItems] = await Promise.all([
-    trpc.profile.get(),
-    trpc.projects.list(),
-    trpc.roadmap.getMeta(),
-    trpc.roadmap.listPhases(),
-    trpc.posts.listPublished(),
-    trpc.skills.list(),
-    trpc.personalItems.listPublished(),
+    trpc.profile.get().catch(() => fallbackProfile),
+    trpc.projects.list().catch(() => fallbackProjects),
+    trpc.roadmap.getMeta().catch(() => fallbackRoadmapMeta),
+    trpc.roadmap.listPhases().catch(() => fallbackPhases),
+    trpc.posts.listPublished().catch(() => fallbackPosts),
+    trpc.skills.list().catch(() => fallbackSkills),
+    trpc.personalItems.listPublished().catch(() => []),
   ]);
 
   const paletteItems = [
