@@ -13,9 +13,19 @@ function escapeXml(s: string) {
 
 export async function GET(req: Request) {
   const siteUrl = process.env.NEXTAUTH_URL || new URL(req.url).origin;
+  const fallbackProfile = {
+    title: "Full-stack engineer, growing into ML.",
+    lede:
+      "I’m Noble, a software engineer in Nairobi. I build full-stack products and am developing a deeper practice in ML systems.",
+  };
   const [profile, posts] = await Promise.all([
-    prisma.profile.findUniqueOrThrow({ where: { id: "singleton" } }),
-    prisma.post.findMany({ where: { published: true }, orderBy: { createdAt: "desc" } }),
+    prisma.profile
+      .findUnique({ where: { id: "singleton" } })
+      .then((value) => value ?? fallbackProfile)
+      .catch(() => fallbackProfile),
+    prisma.post
+      .findMany({ where: { published: true }, orderBy: { createdAt: "desc" } })
+      .catch(() => []),
   ]);
 
   const items = posts
