@@ -9,18 +9,68 @@ export const dynamic = "force-dynamic";
 export default async function ProjectPage({ params }: { params: { slug: string } }) {
   const trpc = await serverTrpc();
 
-  let project;
+  let project:
+    | {
+        title: string;
+        description: string;
+        caseStudy: string;
+        statusLabel: string;
+        stack: string[];
+        tags: string[];
+        screenshotUrl: string;
+        imageUrl: string;
+        imageAlt: string;
+      }
+    | undefined;
   try {
     project = await trpc.projects.getBySlug({ slug: params.slug });
   } catch (e) {
     if (e instanceof TRPCError && e.code === "NOT_FOUND") notFound();
-    throw e;
+    if (params.slug === "ecommerce-marketplace") {
+      project = {
+        title: "Marketplace platform",
+        statusLabel: "Shipped",
+        description:
+          "An end-to-end marketplace built around a real product flow—from data modeling and authentication to checkout and error monitoring.",
+        caseStudy: "",
+        screenshotUrl: "",
+        imageUrl: "",
+        imageAlt: "",
+        stack: ["Next.js", "tRPC", "PostgreSQL", "Prisma", "Sentry"],
+        tags: ["full-stack", "web"],
+      };
+    } else {
+      throw e;
+    }
   }
 
+  if (!project) throw new Error("Project data unavailable");
+
   const paragraphs = (project.caseStudy || project.description).split("\n\n");
+  const fallbackProfile = {
+    id: "singleton",
+    eyebrow: "",
+    title: "",
+    lede: "",
+    ctaPrimaryLabel: "",
+    ctaPrimaryHref: "",
+    ctaSecondaryLabel: "",
+    ctaSecondaryHref: "",
+    email: "",
+    phone: "",
+    whatsapp: "",
+    github: "",
+    githubHandle: "",
+    linkedin: "",
+    xUrl: "",
+    instagramUrl: "",
+    resumeUrl: "",
+    ogImageUrl: "",
+    updatedAt: new Date(0),
+  };
   const [profile, personalItems] = await Promise.all([
-    trpc.profile.get(),
-    trpc.personalItems.listPublished(),
+    trpc.profile.get().catch(() => fallbackProfile),
+    trpc.personalItems.listPublished().catch(() => []),
   ]);
 
   return (

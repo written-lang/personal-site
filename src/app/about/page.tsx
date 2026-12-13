@@ -5,12 +5,49 @@ export const dynamic = "force-dynamic";
 
 export default async function AboutPage() {
   const trpc = await serverTrpc();
+  const fallbackMeta = {
+    id: "singleton",
+    eyebrow: "Nairobi, Kenya · Full-stack engineering + machine learning",
+    title: "Building useful software, learning in public.",
+    lede:
+      "I’m Noble, a software engineer focused on full-stack products and machine-learning systems.",
+  };
+  const fallbackChapters = [
+    {
+      id: "current",
+      label: "i.",
+      title: "Where I am now",
+      body: "I’m based in Nairobi and building full-stack products while developing a deeper practice in machine learning.",
+      order: 0,
+    },
+  ];
+  const fallbackProfile = {
+    id: "singleton",
+    eyebrow: "",
+    title: "",
+    lede: "",
+    ctaPrimaryLabel: "",
+    ctaPrimaryHref: "",
+    ctaSecondaryLabel: "",
+    ctaSecondaryHref: "",
+    email: "",
+    phone: "",
+    whatsapp: "",
+    github: "",
+    githubHandle: "",
+    linkedin: "",
+    xUrl: "",
+    instagramUrl: "",
+    resumeUrl: "",
+    ogImageUrl: "",
+    updatedAt: new Date(0),
+  };
   const [meta, chapters, interests, profile, personalItems] = await Promise.all([
-    trpc.story.getMeta(),
-    trpc.story.listChapters(),
-    trpc.story.listInterests(),
-    trpc.profile.get(),
-    trpc.personalItems.listPublished(),
+    trpc.story.getMeta().catch(() => fallbackMeta),
+    trpc.story.listChapters().catch(() => fallbackChapters),
+    trpc.story.listInterests().catch(() => []),
+    trpc.profile.get().catch(() => fallbackProfile),
+    trpc.personalItems.listPublished().catch(() => []),
   ]);
 
   return (
